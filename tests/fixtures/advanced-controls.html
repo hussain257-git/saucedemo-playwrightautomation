@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Playwright Advanced Controls Sandbox</title>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
+    .box { border: 1px solid #ccc; padding: 15px; margin-bottom: 15px; border-radius: 4px; }
+    #dropzone { width: 200px; height: 100px; border: 2px dashed #666; display: flex; align-items: center; justify-content: center; }
+    .hover-target:hover + .hover-content { display: block; }
+    .hover-content { display: none; color: green; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Advanced UI Automation Sandbox</h1>
+
+  <!-- 1. Checkboxes and Radio Buttons -->
+  <div class="box" id="selection-controls">
+    <h3>Checkboxes & Radio Buttons</h3>
+    <label><input type="checkbox" id="feature-checkbox" name="feature"> Enable Feature Flag</label>
+    <label><input type="radio" id="role-admin" name="role" value="admin"> Admin Role</label>
+    <label><input type="radio" id="role-user" name="role" value="user" checked> User Role</label>
+    <button type="button" title="Tooltip action" onclick="document.getElementById('locator-result').innerText = 'Title locator worked'">Title Locator Action</button>
+    <p id="locator-result">Ready</p>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Sample accessible image">
+  </div>
+
+  <!-- 2. Dropdown / Select -->
+  <div class="box">
+    <h3>Advanced Select Dropdown</h3>
+    <label for="country-select">Choose Country:</label>
+    <select id="country-select" name="country">
+      <option value="us">United States</option>
+      <option value="ca">Canada</option>
+      <option value="uk">United Kingdom</option>
+      <option value="de">Germany</option>
+    </select>
+  </div>
+
+  <!-- 3. Native Dialogs -->
+  <div class="box">
+    <h3>JavaScript Native Dialogs</h3>
+    <button id="alert-btn" onclick="alert('This is a native alert!')">Show Alert</button>
+    <button id="confirm-btn" onclick="document.getElementById('dialog-result').innerText = confirm('Do you confirm?') ? 'Confirmed' : 'Cancelled'">Show Confirm</button>
+    <button id="prompt-btn" onclick="document.getElementById('dialog-result').innerText = prompt('Enter your name:')">Show Prompt</button>
+    <p>Dialog Result: <span id="dialog-result">None</span></p>
+  </div>
+
+  <!-- 4. Iframe -->
+  <div class="box">
+    <h3>Embedded Frame (Iframe)</h3>
+    <iframe id="test-iframe" srcdoc="<html><body><h4>Inside Iframe</h4><input id='frame-input' placeholder='Iframe text'><button id='frame-submit' onclick='document.getElementById(&quot;frame-status&quot;).innerText = &quot;Submitted inside frame&quot;'>Submit Frame</button><p id='frame-status'>Ready</p></body></html>" width="300" height="150"></iframe>
+  </div>
+
+  <!-- 5. File Upload & Download -->
+  <div class="box">
+    <h3>File Upload and Download</h3>
+    <label for="file-upload">Upload Document:</label>
+    <input type="file" id="file-upload" name="uploadedFile" onchange="document.getElementById('upload-status').innerText = this.files[0] ? this.files[0].name : ''">
+    <p>Uploaded: <span id="upload-status">None</span></p>
+
+    <a id="download-link" href="data:text/plain;charset=utf-8,Playwright%20Automation%20Download%20Sample" download="test-download.txt">Download Text File</a>
+  </div>
+
+  <!-- 6. Drag and Drop & Hover -->
+  <div class="box">
+    <h3>Mouse Actions: Drag and Drop & Hover</h3>
+    <div id="drag-source" draggable="true" ondragstart="event.dataTransfer.setData('text', 'DraggedItem')" style="width: 80px; height: 40px; background: #007bff; color: white; display: flex; align-items: center; justify-content: center; cursor: grab;">Drag Me</div>
+    <br>
+    <div id="dropzone" ondragover="event.preventDefault()" ondrop="event.preventDefault(); this.innerText = 'Dropped Successfully!';">Drop Here</div>
+    <br>
+    <button class="hover-target" id="hover-btn">Hover over me</button>
+    <div class="hover-content" id="hover-message">Hovered Content Visible!</div>
+  </div>
+
+  <!-- 7. Dynamic Element Simulation -->
+  <div class="box">
+    <h3>Dynamic Async Loading</h3>
+    <button id="start-async-btn" onclick="setTimeout(function(){ var el = document.createElement('div'); el.id = 'async-loaded-content'; el.innerText = 'Async Data Ready'; document.getElementById('async-container').appendChild(el); }, 500)">Load Async Data</button>
+    <div id="async-container"></div>
+  <!-- 8. Multi-Tabs & Popups -->
+  <div class="box">
+    <h3>Popups & Multiple Tabs</h3>
+    <a id="popup-tab-link" href="about:blank" target="_blank">Open Popup Tab</a>
+  </div>
+</body>
+</html>

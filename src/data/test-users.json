@@ -1,0 +1,36 @@
+{
+  "users": {
+    "standard": {
+      "username": "standard_user",
+      "description": "Standard active user"
+    },
+    "lockedOut": {
+      "username": "locked_out_user",
+      "description": "Locked out account"
+    },
+    "problem": {
+      "username": "problem_user",
+      "description": "User with image loading defects"
+    },
+    "performanceGlitch": {
+      "username": "performance_glitch_user",
+      "description": "User experiencing API latency"
+    },
+    "error": {
+      "username": "error_user",
+      "description": "User triggering client exceptions"
+    },
+    "visual": {
+      "username": "visual_user",
+      "description": "User triggering visual layout anomalies"
+    }
+  },
+  "invalidCredentials": {
+    "username": "invalid_user",
+    "password": "invalid_password"
+  },
+  "emptyInputs": {
+    "emptyUsername": "",
+    "emptyPassword": ""
+  }
+}

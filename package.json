@@ -1,0 +1,50 @@
+{
+  "name": "saucedemo-playwright-framework",
+  "version": "1.0.0",
+  "description": "Playwright TypeScript test framework for Sauce Demo",
+  "author": "Antigravity Senior Automation Architect",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:setup": "playwright test --project=setup",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:mobile": "playwright test --project=mobile-chrome",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:e2e": "playwright test --grep @e2e",
+    "test:api": "playwright test --project=api",
+    "test:network": "playwright test --grep @network",
+    "test:advanced-ui": "playwright test --grep @advanced-ui",
+    "test:dialogs": "playwright test --grep @dialogs",
+    "test:public-demo": "playwright test --project=public-demo",
+    "test:shard1": "playwright test --shard=1/2",
+    "test:shard2": "playwright test --shard=2/2",
+    "test:workers": "playwright test --workers=4",
+    "test:sequential": "playwright test --workers=1",
+    "test:retry": "playwright test --retries=2",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "allure:generate": "allure generate ./allure-results",
+    "allure:open": "allure open ./allure-report",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^24.19.0",
+    "allure": "^3.18.0",
+    "allure-playwright": "^3.12.2",
+    "dotenv": "^18.0.4",
+    "eslint": "^10.11.0",
+    "globals": "^17.12.0",
+    "typescript": "^5.3.3",
+    "typescript-eslint": "^8.70.1"
+  }
+}

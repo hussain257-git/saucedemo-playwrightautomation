@@ -1,0 +1,19 @@
+{
+  "baseUrl": "https://jsonplaceholder.typicode.com",
+  "queryFilter": {
+    "userId": 1
+  },
+  "singlePostId": 1,
+  "nonExistentPostId": 9999999,
+  "createPost": {
+    "title": "Architecting Playwright TypeScript Framework",
+    "body": "End-to-end scalable enterprise automation architecture.",
+    "userId": 42
+  },
+  "updatePost": {
+    "id": 1,
+    "title": "Updated Framework Title",
+    "body": "Updated body content via Playwright API test.",
+    "userId": 1
+  }
+}

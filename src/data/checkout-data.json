@@ -1,0 +1,29 @@
+{
+  "validCustomer": {
+    "firstName": "Alex",
+    "lastName": "Mercer",
+    "postalCode": "10001"
+  },
+  "secondaryCustomer": {
+    "firstName": "Sarah",
+    "lastName": "Connor",
+    "postalCode": "90210"
+  },
+  "invalidCustomers": {
+    "missingFirstName": {
+      "firstName": "",
+      "lastName": "Smith",
+      "postalCode": "12345"
+    },
+    "missingLastName": {
+      "firstName": "John",
+      "lastName": "",
+      "postalCode": "12345"
+    },
+    "missingPostalCode": {
+      "firstName": "John",
+      "lastName": "Smith",
+      "postalCode": ""
+    }
+  }
+}

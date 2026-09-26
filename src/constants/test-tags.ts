@@ -1,0 +1,15 @@
+export const TEST_TAGS = {
+  SMOKE: '@smoke',
+  REGRESSION: '@regression',
+  AUTH: '@auth',
+  CART: '@cart',
+  CHECKOUT: '@checkout',
+  E2E: '@e2e',
+  API: '@api',
+  NETWORK: '@network',
+  ADVANCED_UI: '@advanced-ui',
+  DIALOGS: '@dialogs',
+  FRAMES: '@frames',
+  FILES: '@files',
+  PUBLIC_DEMO: '@public-demo',
+} as const;
