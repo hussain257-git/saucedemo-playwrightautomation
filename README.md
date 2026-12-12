@@ -217,6 +217,19 @@ Failure screenshots, videos, and traces use Playwright's `only-on-failure` / `re
 
 `.github/workflows/playwright.yml` runs on pull requests, pushes to `main`/`master`, weekdays on a schedule, and manual dispatch. It checks TypeScript, ESLint, and dependency advisories, then runs a Chromium/Firefox/WebKit shard matrix plus separate API and DemoQA jobs. CI requires `SAUCE_PASSWORD` for SauceDemo browser tests and uploads reports/diagnostics even on failure.
 
+### Harness CI
+
+An opt-in Harness CI pipeline is provided at `.harness/pipelines/playwright-ci.yaml`. It runs the Chromium project on Harness Cloud, performs type checking and linting, and publishes the existing JUnit report to the Harness Tests view. It is not automatically triggered.
+
+Before importing or running it:
+
+1. Replace `REPLACE_WITH_HARNESS_PROJECT_ID` with your Harness project identifier.
+2. Configure a GitHub codebase connector and a container registry connector, then provide their identifiers when prompted by the pipeline inputs.
+3. Add a Harness secret named `SAUCE_PASSWORD` containing the SauceDemo demo-account password.
+4. Ensure Harness Cloud is enabled for your account. Update the stage infrastructure if your account uses a self-managed runner instead.
+
+The pipeline currently reports results to Harness only. Octane/OCP publishing is not configured because the Octane deployment, version, and supported result-import method have not been provided. The pipeline emits JUnit at `test-results/junit.xml`, which can be used once that Octane connection is identified. Do not put Octane credentials in this repository.
+
 ## Troubleshooting
 
 - **Auth setup reports missing `SAUCE_PASSWORD`:** set it in the ignored `.env` file locally or as a GitHub Actions secret.

@@ -11,7 +11,7 @@ export abstract class BasePage {
    * Navigates to a specific relative application route.
    */
   async navigateTo(path: string): Promise<void> {
-    await this.page.goto(path);
+    await this.page.goto(path, { waitUntil: 'domcontentloaded' });
   }
 
   /**
