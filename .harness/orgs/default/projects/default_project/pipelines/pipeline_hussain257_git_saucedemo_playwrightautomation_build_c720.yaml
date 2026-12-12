@@ -1,0 +1,58 @@
+pipeline:
+  id: pipeline_hussain257_git_saucedemo_playwrightautomation_build_c720
+  name: pipeline_hussain257_git_saucedemo_playwrightautomation_build_c720
+  stages:
+    - name: Build and Test
+      id: build_and_test
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Setup Node 24
+          id: setup_node
+          run:
+            shell: bash
+            script: |-
+              set -e
+              NODE_MAJOR=24
+              NODE_TARBALL=$(curl -sL https://nodejs.org/dist/latest-v${NODE_MAJOR}.x/ | grep -oP "node-v${NODE_MAJOR}\.[0-9]+\.[0-9]+-linux-x64\.tar\.xz" | head -1)
+              curl -sL "https://nodejs.org/dist/latest-v${NODE_MAJOR}.x/${NODE_TARBALL}" -o /tmp/node.tar.xz
+              sudo rm -rf /opt/node
+              sudo mkdir -p /opt/node
+              sudo tar -xJf /tmp/node.tar.xz -C /opt/node --strip-components=1
+              echo "Node installed: $(/opt/node/bin/node --version)"
+        - name: Install Dependencies
+          id: install_deps
+          run:
+            shell: bash
+            script: |-
+              export PATH="/opt/node/bin:$PATH"
+              node --version
+              npm ci
+        - name: Install Playwright Browsers
+          id: install_browsers
+          run:
+            shell: bash
+            script: |-
+              export PATH="/opt/node/bin:$PATH"
+              npx playwright install --with-deps chromium
+        - name: Run Playwright Tests
+          id: run_tests
+          run:
+            shell: bash
+            script: |-
+              export PATH="/opt/node/bin:$PATH"
+              export CI=true
+              mkdir -p test-results
+              npx playwright test --project=chromium
+            report:
+              type: junit
+              paths:
+                - test-results/junit.xml
+  tags:
+    onboarding: "true"
